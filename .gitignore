@@ -1,0 +1,48 @@
+# IDE и редакторы
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Временные файлы
+*.tmp
+*.temp
+*.log
+*.cache
+
+# Конфигурационные файлы с чувствительными данными
+config/database.local.php
+config/config.local.php
+
+# База данных (если есть дампы)
+*.sql.bak
+*.sql.backup
+
+# PHP
+vendor/
+composer.lock
+
+# Временные файлы экспорта
+*.xlsx
+*.xls
+*.csv
+export_*
+
+# Системные файлы
+Thumbs.db
+desktop.ini
+
+# Node modules (если будут использоваться)
+node_modules/
+package-lock.json
+
+# Кэш и сессии
+cache/
+sessions/
+tmp/
+
+# Документы Word (если не нужны в репозитории)
+*.docx
+

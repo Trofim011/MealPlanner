@@ -1,0 +1,44 @@
+# Включение обработки ошибок
+php_flag display_errors On
+php_value error_reporting E_ALL
+
+# Кодировка по умолчанию
+AddDefaultCharset UTF-8
+
+# Защита конфигурационных файлов
+<FilesMatch "^(config|database)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Защита SQL файлов
+<FilesMatch "\.sql$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Включение модуля перезаписи URL (если используется mod_rewrite)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /MealPlanner/
+    
+    # Редирект на index.php если файл не существует
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php [L,QSA]
+</IfModule>
+
+# Защита от просмотра директорий
+Options -Indexes
+
+# Кэширование статических файлов
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+
